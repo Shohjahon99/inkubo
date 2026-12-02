@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0f1e3a;
+  --color-navy-2: #1a2c4f;
+  --color-navy-3: #2d4373;
+  --color-cream: #f6f4ee;
+  --color-cream-2: #ece7da;
+  --color-paper: #fffdf8;
+  --color-line: #dcd4c2;
+  --color-ink: #0f1e3a;
+  --color-muted: #4a5568;
+  --color-amber: #f2a93b;
+  --color-amber-deep: #9a5b00;
+  --color-teal: #1f7a70;
+  --color-danger: #b42318;
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --font-display: var(--font-grotesk), Arial, sans-serif;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-paper p-5 sm:p-6;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-navy text-cream hover:bg-navy-2;
+  }
+  .btn-accent {
+    @apply bg-amber text-navy hover:brightness-95;
+  }
+  .btn-ghost {
+    @apply border border-line bg-paper text-ink hover:bg-cream-2;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm outline-none focus:border-navy-3 focus:ring-2 focus:ring-amber/40;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+  .eyebrow {
+    @apply font-display text-xs font-semibold uppercase tracking-[0.18em] text-amber-deep;
+  }
+  .h1 {
+    @apply font-display text-3xl font-semibold tracking-tight sm:text-4xl;
+  }
+  .h2 {
+    @apply font-display text-xl font-semibold tracking-tight sm:text-2xl;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+}
+
+/* Markdown (dars matni va hujjatlar) */
+.prose-inkubo h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.5rem;
+}
+.prose-inkubo h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.4rem;
+}
+.prose-inkubo p {
+  margin: 0.5rem 0;
+  line-height: 1.7;
+}
+.prose-inkubo ul,
+.prose-inkubo ol {
+  margin: 0.5rem 0 0.75rem 1.25rem;
+  line-height: 1.7;
+}
+.prose-inkubo ul {
+  list-style: disc;
+}
+.prose-inkubo ol {
+  list-style: decimal;
+}
+.prose-inkubo blockquote {
+  border-left: 3px solid var(--color-amber);
+  background: var(--color-cream);
+  padding: 0.5rem 0.9rem;
+  margin: 0.75rem 0;
+  color: var(--color-muted);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+.prose-inkubo table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+}
+.prose-inkubo th,
+.prose-inkubo td {
+  border: 1px solid var(--color-line);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-inkubo th {
+  background: var(--color-cream-2);
+}
+.prose-inkubo .table-wrap {
+  overflow-x: auto;
+}
