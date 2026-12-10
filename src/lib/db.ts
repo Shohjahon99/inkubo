@@ -6,7 +6,9 @@ import { seed } from "./seed";
 import { seedExtras } from "./seed-extras";
 
 // MVP: o'rnatilgan SQLite (node:sqlite). Keyingi bosqichda PostgreSQL'ga ko'chiriladi.
-const DATA_DIR = path.join(process.cwd(), "data");
+// Vercel'da loyiha papkasi faqat o'qish uchun: yoziladigan yagona joy /tmp.
+// U yerdagi baza vaqtinchalik (server qayta ishga tushsa tozalanadi) — doimiy saqlash uchun bulutli baza kerak.
+const DATA_DIR = process.env.VERCEL ? "/tmp" : path.join(process.cwd(), "data");
 const DB_PATH = process.env.INKUBO_DB_PATH ?? path.join(DATA_DIR, "inkubo.db");
 
 const SCHEMA = `
