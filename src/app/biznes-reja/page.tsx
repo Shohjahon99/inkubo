@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { all } from "@/lib/db";
-import { PROFILE_FIELDS, formatSum } from "@/lib/constants";
+import { PROFILE_FIELDS, TEOAI_URL, formatSum } from "@/lib/constants";
 import { getProfile } from "@/lib/data";
 import { effectiveLevel, PLAN_PRICE } from "@/lib/access";
 import { PLAN_TEMPLATES } from "@/lib/modules-config";
@@ -40,6 +40,15 @@ export default async function BusinessPlanPage() {
           Asosiy ma’lumotlarni kiriting — AI bank, grant yoki investor talabiga mos to‘liq biznes-reja tayyorlaydi.
           Kurs vazifalaringizdan olingan javoblar oldindan to‘ldirilgan.
         </p>
+
+        <a href={TEOAI_URL} target="_blank" rel="noopener noreferrer" className="card mt-6 flex flex-col gap-3 border-navy bg-navy text-cream hover:bg-navy-2 sm:flex-row sm:items-center sm:justify-between">
+          <span>
+            <span className="eyebrow !text-amber">Hamkor platforma</span>
+            <span className="mt-1 block font-display text-xl font-semibold">TEO AI — biznes-reja va TEO 5 daqiqada</span>
+            <span className="mt-1 block text-sm text-[#BCC6D8]">To‘liq biznes-reja va texnik-iqtisodiy asoslashni teoai.uz’da tayyorlang.</span>
+          </span>
+          <span className="btn btn-accent shrink-0">teoai.uz’ni ochish ↗</span>
+        </a>
 
         <ActionForm action={orderBusinessPlan} submit="Biznes-reja yaratish" pending="AI biznes-reja yozmoqda… (1–2 daqiqa)" className="mt-8 space-y-6" buttonClass="btn btn-primary px-6 py-3">
           <div className="card space-y-4">

@@ -2,16 +2,18 @@ import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { ROLE_LABELS } from "@/lib/constants";
 import { logout } from "@/app/actions/auth";
+import { TEOAI_URL } from "@/lib/constants";
 
 export async function Header() {
   const user = await getCurrentUser();
-  const links: { href: string; label: string }[] = [
+  // external: true – boshqa sayt, yangi oynada ochiladi.
+  const links: { href: string; label: string; external?: boolean }[] = [
     { href: "/kurslar", label: "Kurslar" },
     { href: "/investregion", label: "InvestRegion" },
+    { href: TEOAI_URL, label: "AI biznes-reja ↗", external: true },
   ];
   if (user) {
     links.push({ href: "/kabinet", label: "Kabinet" });
-    links.push({ href: "/biznes-reja", label: "Biznes-reja" });
     links.push({ href: "/imkoniyatlar", label: "Imkoniyatlar" });
     if (user.role === "resident") links.push({ href: "/rezident", label: "Rezidentlik" });
     if (user.role === "student") links.push({ href: "/rezidentlik", label: "Rezidentlik" });
@@ -33,11 +35,14 @@ export async function Header() {
           <span className="font-display text-lg font-bold tracking-tight">Inkubo</span>
         </Link>
         <nav className="ml-2 hidden gap-0.5 lg:flex">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className="whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium text-muted hover:bg-cream-2 hover:text-ink">
-              {l.label}
-            </Link>
-          ))}
+          {links.map((l) => {
+            const cls = "whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium text-muted hover:bg-cream-2 hover:text-ink";
+            return l.external ? (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={cls}>{l.label}</a>
+            ) : (
+              <Link key={l.href} href={l.href} className={cls}>{l.label}</Link>
+            );
+          })}
         </nav>
         <div className="ml-auto flex items-center gap-2">
           {user ? (
@@ -63,11 +68,14 @@ export async function Header() {
         </div>
       </div>
       <nav className="container-page flex gap-1 overflow-x-auto pb-2 lg:hidden">
-        {links.map((l) => (
-          <Link key={l.href} href={l.href} className="shrink-0 rounded-lg bg-paper px-3 py-1.5 text-xs font-medium text-muted">
-            {l.label}
-          </Link>
-        ))}
+        {links.map((l) => {
+          const cls = "shrink-0 rounded-lg bg-paper px-3 py-1.5 text-xs font-medium text-muted";
+          return l.external ? (
+            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={cls}>{l.label}</a>
+          ) : (
+            <Link key={l.href} href={l.href} className={cls}>{l.label}</Link>
+          );
+        })}
       </nav>
     </header>
   );

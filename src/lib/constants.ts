@@ -101,6 +101,9 @@ export const DOC_KINDS = [
   { kind: "pitch", title: "Pitch deck matni" },
 ] as const;
 
+/** AI biznes-reja va TEO tayyorlaydigan hamkor platforma (o'z sahifasini iframe'da ochishga ruxsat bermaydi). */
+export const TEOAI_URL = "https://teoai.uz";
+
 export const PASS_SCORE = 70;
 export const MAX_ATTEMPTS_BEFORE_CURATOR = 3;
 
